@@ -50,5 +50,6 @@ Google Gemini (via the `google-genai` library) is prompted to return structured 
 
 ## Team
 NAME: Dua Abbas
+      Maheen Maryam
 ROL : CLS-HT-2026-26
 
