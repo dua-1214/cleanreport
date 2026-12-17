@@ -49,4 +49,6 @@ Google Gemini (via the `google-genai` library) is prompted to return structured 
 - Google Gemini API (google-genai)
 
 ## Team
-(Your name and role)
+NAME: Dua Abbas
+ROL : CLS-HT-2026-26
+
