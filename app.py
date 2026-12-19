@@ -5,7 +5,7 @@ import streamlit as st
 from google import genai
 
 # ---------- Settings ----------
-MODEL = "gemini-2.5-flash"  # if this name gives an error, check Google AI Studio for the current free model name
+MODEL = "gemini-3.5-flash-lite"
 MIN_LENGTH = 15
 
 PROMPT = """You are an assistant that helps citizens write waste and sanitation complaints.
@@ -73,12 +73,13 @@ if st.button("Generate report", type="primary"):
     elif len(text.strip()) < MIN_LENGTH:
         st.error("Please add more details about the problem (what, where, and for how long).")
     else:
+        result = None
         with st.spinner("Analyzing..."):
             try:
                 result = analyze(text.strip(), api_key)
-            except Exception:
-                result = None
-                st.error("Something went wrong while contacting the AI service. Please try again.")
+            except Exception as e:
+                st.error(f"Real error:{e}")
+                st.error(f"{type(e).__name__}: {e}")
 
         if result is not None:
             if not result.get("is_relevant"):
@@ -102,3 +103,4 @@ if st.button("Generate report", type="primary"):
                     "⚠️ AI-generated draft. Please check it for accuracy and fill in the [Location]/[Date] "
                     "placeholders before sending anything."
                 )
+        
